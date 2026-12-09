@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#faf7f0">
+<meta name="theme-color" content="#f8f6f1">
 <title>Ritmos de Bolivia</title>
 <style>
 :root{color-scheme:light;--bg:#faf7f0;--ink:#302d28;--muted:#777168;--line:#e6dfd3;--accent:#966a25;--selected:#f5ead5}
@@ -38,6 +38,11 @@ input[type=range]{accent-color:var(--accent);cursor:pointer;height:30px;margin:0
 .hero img{position:absolute;right:9px;bottom:0;height:100%;width:35%;object-fit:contain;object-position:center bottom;z-index:0}
 .hero .spark{position:absolute;color:#fff9de;font-size:25px;right:33%;top:20px;transform:rotate(-12deg)}
 @media(max-width:480px){.hero{padding:22px 18px;min-height:158px;border-radius:18px}.hero img{right:1px;height:90%}.hero .spark{display:none}}
+
+/* Paleta inspirada en Juan y Meli: papel, madera, celeste, amarillo y lavanda. */
+:root{--bg:#f8f6f1;--ink:#493327;--muted:#715e53;--line:#e4d8cb;--accent:#226d83;--selected:#e0f2f6;--gold:#ffda69;--gold-hover:#f6c552;--lav:#e4dce6;--surface:#fffefa}
+body{background:var(--bg);color:var(--ink)}h1,h2{font-family:ui-rounded,'Trebuchet MS',system-ui,sans-serif}
+.hero{background:var(--lav);color:var(--ink)}.hero .eyebrow,.hero .subtitle{color:#66576d}.player{background:var(--surface);border-color:var(--line);box-shadow:0 6px 24px #49332708}.play{background:var(--gold);color:var(--ink)}.play:hover{background:var(--gold-hover)}.control:not(.play):hover{background:var(--selected)}.audiocuento-link{background:#bce5ef;border-color:#a1d6e4;color:#204e5e}.audiocuento-link:hover{background:#a7dce9}.track:hover,.track[aria-current=true]{background:var(--selected)}.track[aria-current=true] .track-icon{color:var(--accent)}
 </style>
 </head>
 <body>
