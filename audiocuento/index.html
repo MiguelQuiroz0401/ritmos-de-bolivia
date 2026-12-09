@@ -13,11 +13,25 @@
 :root{--bg:#f8f6f1;--ink:#493327;--muted:#715e53;--line:#e4d8cb;--accent:#226d83;--selected:#e0f2f6;--gold:#ffda69;--gold-hover:#f6c552;--lav:#e4dce6;--surface:#fffefa}
 body{background:var(--bg);color:var(--ink)}h1,h2{font-family:ui-rounded,'Trebuchet MS',system-ui,sans-serif}
 .back{color:var(--accent)}.back:hover{text-decoration:underline}h1{color:var(--ink);font-weight:750}.player{background:var(--lav);border:1px solid var(--line);box-shadow:0 6px 24px #4933270d}.screen,video{background:#151515}.settings{background:#e4dce6;color:var(--ink);border-top:1px solid #d5c9d8}select{background:var(--surface);color:var(--ink);border-color:#b9aaba}input[type=range]{accent-color:var(--accent)}.settings button:hover:not(:disabled){background:#f6ecfa}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline-color:var(--accent)}.status{color:var(--muted)}
+
+/* Controles de vídeo con contraste reforzado. */
+.back{margin-bottom:14px}
+#testNotice{display:none}
+.settings{background:#51435f;color:#fff9ed;border-top:1px solid #6b587a}
+.settings select{background:#665574;color:#fff9ed;border-color:#a795b4}
+.settings button:hover:not(:disabled){background:#6b587a}
+.settings button:focus-visible,.settings select:focus-visible,.settings input:focus-visible{outline-color:#ffda69}
+.settings input[type=range]{accent-color:#ffda69;appearance:none;-webkit-appearance:none;background:transparent;cursor:pointer;touch-action:none}
+.settings input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:8px;background:#b8a8c4}
+.settings input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;background:#ffda69;border:2px solid #fff3cc;margin-top:-6px}
+.settings input[type=range]::-moz-range-track{height:6px;border-radius:8px;background:#b8a8c4}
+.settings input[type=range]::-moz-range-progress{height:6px;border-radius:8px;background:#ffda69}
+.settings input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#ffda69;border:2px solid #fff3cc}
+.settings select:disabled{opacity:.82}
 </style>
 </head>
 <body><main>
 <a class="back" href="../" aria-label="Volver al reproductor musical">← Volver a Ritmos de Bolivia</a>
-<h1>Audiocuento de Ritmos de Bolivia</h1>
 <p id="testNotice" class="status" hidden>Vídeo de prueba</p>
 <section class="player" aria-label="Reproductor de vídeo">
 <div class="screen" id="screen">
