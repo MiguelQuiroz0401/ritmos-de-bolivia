@@ -29,11 +29,20 @@ input[type=range]{accent-color:var(--accent);cursor:pointer;height:30px;margin:0
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:380px){.player{padding:18px}.controls{gap:16px}}
 .audiocuento-link{display:block;text-align:center;padding:15px 12px;margin:16px 0 0;background:#e8c67f;color:var(--ink);border:1px solid #dfb769;border-radius:12px;font-weight:650;text-decoration:none}.audiocuento-link:hover{background:#dfb769}.audiocuento-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* Banner recuperado de la primera versión; estilos limitados al encabezado. */
+.hero{background:#e4dce6;color:#38312c;font-family:ui-rounded,'Trebuchet MS',system-ui,sans-serif;border-radius:22px;overflow:hidden;display:flex;align-items:center;min-height:180px;position:relative;padding:24px;margin:0 0 16px;isolation:isolate}
+.hero-text{position:relative;z-index:1;max-width:70%}
+.hero .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:#6b5b79;margin:0 0 10px}
+.hero h1{font-size:clamp(30px,7vw,46px);line-height:1.04;letter-spacing:-.055em;margin:0 0 8px;text-align:left;font-weight:750}
+.hero .subtitle{font-size:clamp(13px,3vw,16px);color:#61576a;margin:0;line-height:1.4}
+.hero img{position:absolute;right:9px;bottom:0;height:100%;width:35%;object-fit:contain;object-position:center bottom;z-index:0}
+.hero .spark{position:absolute;color:#fff9de;font-size:25px;right:33%;top:20px;transform:rotate(-12deg)}
+@media(max-width:480px){.hero{padding:22px 18px;min-height:158px;border-radius:18px}.hero img{right:1px;height:90%}.hero .spark{display:none}}
 </style>
 </head>
 <body>
 <main>
-<h1>Ritmos de Bolivia</h1>
+<header class="hero"><div class="hero-text"><p class="eyebrow">Un viaje musical</p><h1>Ritmos de<br>Bolivia</h1><p class="subtitle">Con Juan y Meli</p></div><span class="spark" aria-hidden="true">✦</span><img src="imagenes/meli.webp" alt="Meli, la nota musical del cuento"></header>
 <section class="player" aria-label="Reproductor musical">
 <h2 id="title" aria-live="polite">Taquirari</h2>
 <label class="sr" for="seek">Posición de reproducción</label><input id="seek" type="range" min="0" max="103.549388" step="0.1" value="0">
