@@ -13,6 +13,7 @@
 <body><main>
 <a class="back" href="../" aria-label="Volver al reproductor musical">← Volver a Ritmos de Bolivia</a>
 <h1>Audiocuento de Ritmos de Bolivia</h1>
+<p id="testNotice" class="status" hidden>Vídeo de prueba</p>
 <section class="player" aria-label="Reproductor de vídeo">
 <div class="screen" id="screen">
 <video id="video" controls playsinline preload="metadata" hidden aria-label="Audiocuento de Ritmos de Bolivia"></video>
@@ -49,7 +50,10 @@ v.addEventListener('loadedmetadata',()=>{if(token!==revision)return;try{v.curren
 $('quality').addEventListener('change',()=>switchQuality(Number($('quality').value)));
 v.addEventListener('error',()=>{$('status').textContent='No se pudo cargar el vídeo. Prueba otra calidad o vuelve a cargar la página.'});
 async function init(){try{const r=await fetch('sources.json',{cache:'no-cache'});if(!r.ok)throw Error('config');const c=await r.json();sources=(Array.isArray(c.sources)?c.sources:[]).filter(s=>s&&typeof s.src==='string'&&s.src&&Number.isFinite(s.height)&&s.height>0).sort((a,b)=>b.height-a.height);
+// Keep the placeholder visible until a configured local video has actually been uploaded.
+sources=(await Promise.all(sources.map(async s=>{try{const u=new URL(s.src,location.href);if(u.origin!==location.origin)return s;const check=await fetch(u,{method:'HEAD',cache:'no-cache'});return check.ok?s:null}catch(e){return null}}))).filter(Boolean);
 if(!sources.length)return;
+$('testNotice').hidden=!c.test;
 $('quality').replaceChildren(...sources.map((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=s.label||s.height+'p';return o}));$('quality').disabled=sources.length<2;$('volume').disabled=false;$('mute').disabled=false;$('empty').hidden=true;v.hidden=false;switchQuality(0);renderVolume()
 }catch(e){$('status').textContent='El audiocuento todavía no está disponible.'}}
 init();
