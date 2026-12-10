@@ -43,6 +43,8 @@ input[type=range]{accent-color:var(--accent);cursor:pointer;height:30px;margin:0
 :root{--bg:#f8f6f1;--ink:#493327;--muted:#715e53;--line:#e4d8cb;--accent:#226d83;--selected:#e0f2f6;--gold:#ffda69;--gold-hover:#f6c552;--lav:#e4dce6;--surface:#fffefa}
 body{background:var(--bg);color:var(--ink)}h1,h2{font-family:ui-rounded,'Trebuchet MS',system-ui,sans-serif}
 .hero{background:var(--lav);color:var(--ink)}.hero .eyebrow,.hero .subtitle{color:#66576d}.player{background:var(--surface);border-color:var(--line);box-shadow:0 6px 24px #49332708}.play{background:var(--gold);color:var(--ink)}.play:hover{background:var(--gold-hover)}.control:not(.play):hover{background:var(--selected)}.audiocuento-link{background:#bce5ef;border-color:#a1d6e4;color:#204e5e}.audiocuento-link:hover{background:#a7dce9}.track:hover,.track[aria-current=true]{background:var(--selected)}.track[aria-current=true] .track-icon{color:var(--accent)}
+
+.audiocuento-link[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -58,7 +60,7 @@ body{background:var(--bg);color:var(--ink)}h1,h2{font-family:ui-rounded,'Trebuch
 <ul class="list" id="tracks" aria-label="Canciones"></ul>
 <audio id="audio" preload="metadata"></audio>
 </section>
-<a class="audiocuento-link" href="audiocuento/">Audiocuento de Ritmos de Bolivia</a>
+<a hidden class="audiocuento-link" href="audiocuento/">Audiocuento de Ritmos de Bolivia</a>
 </main>
 <script>
 'use strict';
