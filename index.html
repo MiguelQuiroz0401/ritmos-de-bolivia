@@ -36,10 +36,22 @@ main{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid
 .songs-link{display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;padding:13px 15px;border-radius:12px;background:#bce5ef;border:1px solid #a1d6e4;color:#204e5e;font-weight:650;font-size:14px;min-height:44px}
 .songs-link:hover{background:#a7dce9}.songs-link svg{width:20px;height:20px;flex:none}
 @media(max-width:850px){main{grid-template-columns:minmax(0,1fr);grid-template-areas:"navigation" "player" "status";gap:0}.navigation{display:flex;justify-content:flex-end;margin-bottom:12px}}
+/* Ajuste a la relación real del vídeo, centrado y navegación inferior. */
+body{display:grid;place-items:center;padding:clamp(12px,3vw,30px)}
+main{--ratio:1.7777778;width:min(100%,1120px);width:min(100%,1120px,calc(max(240px,100dvh - 165px) * var(--ratio)));max-width:none;display:flex;flex-direction:column;align-items:stretch;gap:0;margin:auto;min-width:0}
+.player{width:100%;min-width:0;border-radius:10px;overflow:hidden}
+.screen{aspect-ratio:var(--ratio);display:block;position:relative;overflow:visible}
+.screen.ready{aspect-ratio:auto}
+video{width:100%;height:auto;display:block;object-fit:contain}
+video[hidden]{display:none}
+.navigation{display:flex;justify-content:center;margin:16px 0 0}
+.songs-link{min-height:44px;padding:12px 20px}
+#status{margin:8px 0 0;text-align:center}
+#status:empty{display:none}
+@media(max-width:600px){main{width:100%}.navigation{margin-top:14px}.settings{justify-content:space-between;gap:8px}.quality{margin-left:auto}}
 </style>
 </head>
 <body><main>
-<nav class="navigation" aria-label="Navegación"><a class="songs-link" href="canciones/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.3" fill="currentColor"/><ellipse cx="17" cy="16" rx="3" ry="2.3" fill="currentColor"/></svg>Escuchar canciones</a></nav>
 <p id="testNotice" class="status" hidden>Vídeo de prueba</p>
 <section class="player" aria-label="Reproductor de vídeo">
 <div class="screen" id="screen">
@@ -52,6 +64,7 @@ main{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid
 </div>
 </section>
 <p id="status" class="status" role="status"></p>
+<nav class="navigation" aria-label="Navegación"><a class="songs-link" href="canciones/"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.3" fill="currentColor"/><ellipse cx="17" cy="16" rx="3" ry="2.3" fill="currentColor"/></svg>Escuchar canciones</a></nav>
 </main>
 <script>
 'use strict';
@@ -61,6 +74,8 @@ const $=id=>document.getElementById(id);
 let v=$('video'),sources=[],current=-1,revision=0,level=1,previous=1,ctx=null,gain=null,nativeVolume=true;
 try{v.volume=.5;nativeVolume=Math.abs(v.volume-.5)<.01;v.volume=1}catch(e){nativeVolume=false}
 const AudioCtx=window.AudioContext||window.webkitAudioContext;
+function fitVideo(){if(v.videoWidth>0&&v.videoHeight>0){document.querySelector('main').style.setProperty('--ratio',String(v.videoWidth/v.videoHeight));$('screen').classList.add('ready')}}
+v.addEventListener('loadedmetadata',fitVideo);v.addEventListener('resize',fitVideo);
 function renderVolume(){const n=Math.round(level*100);$('volume').value=n;$('volValue').textContent=n+'%';$('volume').setAttribute('aria-valuetext',n+' %');$('mute').textContent=n?'🔊':'🔇';$('mute').setAttribute('aria-label',n?'Silenciar':'Activar sonido')}
 function setVolume(n){level=Math.min(1,Math.max(0,n));if(level>0)previous=level;
 if(nativeVolume){v.muted=level===0;v.volume=level}
@@ -73,10 +88,10 @@ $('mute').addEventListener('click',()=>setVolume(level?0:previous||1));
 v.addEventListener('volumechange',()=>{if(nativeVolume){level=v.muted?0:v.volume;if(level>0)previous=level;renderVolume()}else if(gain){gain.gain.setTargetAtTime(v.muted?0:level,ctx.currentTime,.015)}});
 v.addEventListener('play',()=>{if(ctx&&ctx.state!=='running')ctx.resume().catch(()=>{})});
 function switchQuality(i){if(!sources[i]||i===current)return;const token=++revision,position=current<0?0:v.currentTime||0,resume=current>=0&&!v.paused&&!v.ended;current=i;$('quality').value=String(i);$('status').textContent='';v.pause();v.src=sources[i].src;
-v.addEventListener('loadedmetadata',()=>{if(token!==revision)return;try{v.currentTime=Math.min(position,Number.isFinite(v.duration)?v.duration:position)}catch(e){}if(resume)v.play().catch(()=>{$('status').textContent='Pulsa reproducir para continuar.'})},{once:true});v.load()}
+v.onloadedmetadata=()=>{if(token!==revision)return;fitVideo();try{v.currentTime=Math.min(position,Number.isFinite(v.duration)?v.duration:position)}catch(e){}if(resume)v.play().catch(()=>{$('status').textContent='Pulsa reproducir para continuar.'})};v.load()}
 $('quality').addEventListener('change',()=>switchQuality(Number($('quality').value)));
 v.addEventListener('error',()=>{$('status').textContent='No se pudo cargar el vídeo. Prueba otra calidad o vuelve a cargar la página.'});
-async function init(){try{const configUrl=new URL('audiocuento/sources.json',location.href);const r=await fetch(configUrl,{cache:'no-cache'});if(!r.ok)throw Error('config');const c=await r.json();sources=(Array.isArray(c.sources)?c.sources:[]).filter(s=>s&&typeof s.src==='string'&&s.src&&(s.height==null||(Number.isFinite(s.height)&&s.height>0))).map(s=>({...s,src:new URL(s.src,configUrl).href})).sort((a,b)=>(b.height||0)-(a.height||0));
+async function init(){try{const configUrl=new URL('audiocuento/sources.json',location.href);const r=await fetch(configUrl,{cache:'no-cache'});if(!r.ok)throw Error('config');const c=await r.json();sources=(Array.isArray(c.sources)?c.sources:[]).filter(s=>s&&typeof s.src==='string'&&s.src&&(s.height==null||(Number.isFinite(s.height)&&s.height>0))).map(s=>({...s,src:new URL(s.src,configUrl).href})).sort((a,b)=>Number(!!b.original)-Number(!!a.original)||(b.height||0)-(a.height||0));
 // Keep the placeholder visible until a configured local video has actually been uploaded.
 sources=(await Promise.all(sources.map(async s=>{try{const u=new URL(s.src,location.href);if(u.origin!==location.origin)return s;const check=await fetch(u,{method:'HEAD',cache:'no-cache'});return check.ok?s:null}catch(e){return null}}))).filter(Boolean);
 if(!sources.length)return;
