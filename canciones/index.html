@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6f1">
+<title>Ritmos de Bolivia</title>
+<style>
+:root{color-scheme:light;--bg:#faf7f0;--ink:#302d28;--muted:#777168;--line:#e6dfd3;--accent:#966a25;--selected:#f5ead5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px}
+main{width:min(100%,480px)}
+h1{font-size:clamp(28px,6vw,36px);letter-spacing:-.045em;line-height:1.15;text-align:center;margin:0 0 24px;font-weight:700}
+.player{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 6px 24px #302d2807}
+h2{font-size:23px;margin:0 0 16px;text-align:center;font-weight:650;letter-spacing:-.025em}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.controls{display:flex;align-items:center;justify-content:center;gap:22px;margin:12px 0 20px}
+.control{display:grid;place-items:center;width:44px;height:44px;border-radius:50%}
+.control:hover{background:#f6f1e8}.play{background:#e8c67f;width:60px;height:60px}.play:hover{background:#dfb769}
+svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.play svg{width:26px;height:26px}
+input[type=range]{accent-color:var(--accent);cursor:pointer;height:30px;margin:0;display:block;width:100%;touch-action:none}
+.time{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.volume{display:flex;gap:10px;align-items:center;margin-top:8px}.volume input{flex:1 1 0;min-width:0;width:0}.volume output{font-size:12px;color:var(--muted);min-width:38px;text-align:right;font-variant-numeric:tabular-nums}.volume .control{flex:none}
+.list{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid var(--line)}
+.list li{border-bottom:1px solid var(--line)}.list li:last-child{border:0}
+.track{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:14px 10px;border-radius:8px;min-height:56px}.track:hover,.track[aria-current=true]{background:var(--selected)}.track[aria-current=true]{font-weight:650}.track svg{width:18px;height:18px;flex:none}.track span:first-of-type{flex:1}.track .length{font-weight:400;font-size:12px;color:var(--muted)}
+.status{font-size:12px;color:var(--muted);margin:8px 0 0}.status:empty{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:380px){.player{padding:18px}.controls{gap:16px}}
+.audiocuento-link{display:block;text-align:center;padding:15px 12px;margin:16px 0 0;background:#e8c67f;color:var(--ink);border:1px solid #dfb769;border-radius:12px;font-weight:650;text-decoration:none}.audiocuento-link:hover{background:#dfb769}.audiocuento-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* Banner recuperado de la primera versión; estilos limitados al encabezado. */
+.hero{background:#e4dce6;color:#38312c;font-family:ui-rounded,'Trebuchet MS',system-ui,sans-serif;border-radius:22px;overflow:hidden;display:flex;align-items:center;min-height:180px;position:relative;padding:24px;margin:0 0 16px;isolation:isolate}
+.hero-text{position:relative;z-index:1;max-width:70%}
+.hero .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:#6b5b79;margin:0 0 10px}
+.hero h1{font-size:clamp(30px,7vw,46px);line-height:1.04;letter-spacing:-.055em;margin:0 0 8px;text-align:left;font-weight:750}
+.hero .subtitle{font-size:clamp(13px,3vw,16px);color:#61576a;margin:0;line-height:1.4}
+.hero img{position:absolute;right:9px;bottom:0;height:100%;width:35%;object-fit:contain;object-position:center bottom;z-index:0}
+.hero .spark{position:absolute;color:#fff9de;font-size:25px;right:33%;top:20px;transform:rotate(-12deg)}
+@media(max-width:480px){.hero{padding:22px 18px;min-height:158px;border-radius:18px}.hero img{right:1px;height:90%}.hero .spark{display:none}}
+
+/* Paleta inspirada en Juan y Meli: papel, madera, celeste, amarillo y lavanda. */
+:root{--bg:#f8f6f1;--ink:#493327;--muted:#715e53;--line:#e4d8cb;--accent:#226d83;--selected:#e0f2f6;--gold:#ffda69;--gold-hover:#f6c552;--lav:#e4dce6;--surface:#fffefa}
+body{background:var(--bg);color:var(--ink)}h1,h2{font-family:ui-rounded,'Trebuchet MS',system-ui,sans-serif}
+.hero{background:var(--lav);color:var(--ink)}.hero .eyebrow,.hero .subtitle{color:#66576d}.player{background:var(--surface);border-color:var(--line);box-shadow:0 6px 24px #49332708}.play{background:var(--gold);color:var(--ink)}.play:hover{background:var(--gold-hover)}.control:not(.play):hover{background:var(--selected)}.audiocuento-link{background:#bce5ef;border-color:#a1d6e4;color:#204e5e}.audiocuento-link:hover{background:#a7dce9}.track:hover,.track[aria-current=true]{background:var(--selected)}.track[aria-current=true] .track-icon{color:var(--accent)}
+
+.audiocuento-link[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><div class="hero-text"><p class="eyebrow">Un viaje musical</p><h1>Ritmos de<br>Bolivia</h1><p class="subtitle">Con Juan y Meli</p></div><span class="spark" aria-hidden="true">✦</span><img src="../imagenes/meli.webp" alt="Meli, la nota musical del cuento"></header>
+<section class="player" aria-label="Reproductor musical">
+<h2 id="title" aria-live="polite">Taquirari</h2>
+<label class="sr" for="seek">Posición de reproducción</label><input id="seek" type="range" min="0" max="103.549388" step="0.1" value="0">
+<div class="time"><span id="elapsed">0:00</span><span id="duration">1:43</span></div>
+<div class="controls"><button type="button" class="control" id="prev" aria-label="Anterior"></button><button type="button" class="control play" id="play" aria-label="Reproducir"></button><button type="button" class="control" id="next" aria-label="Siguiente"></button></div>
+<div class="volume"><button type="button" class="control" id="mute" aria-label="Silenciar"></button><label class="sr" for="volume">Volumen</label><input id="volume" type="range" min="0" max="100" step="1" value="80"><output id="volumeValue" for="volume">80%</output></div>
+<p class="status" id="status" role="status"></p>
+<ul class="list" id="tracks" aria-label="Canciones"></ul>
+<audio id="audio" preload="metadata"></audio>
+</section>
+<a class="audiocuento-link" href="../">← Volver al videocuento</a>
+</main>
+<script>
+'use strict';
+const tracks=[{title:'Taquirari',src:'../musica/taquirari.mp3',duration:103.549388},{title:'Huayño',src:'../musica/huayno.mp3',duration:102.347755},{title:'Cueca',src:'../musica/cueca.mp3',duration:123.350204}];
+const $=id=>document.getElementById(id),element=$('audio');
+const AudioCtx=window.AudioContext||window.webkitAudioContext;
+const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function supportsVolume(el){try{el.volume=.37;const ok=Math.abs(el.volume-.37)<.01;el.volume=.8;return ok}catch(e){return false}}
+let nativeSupported=supportsVolume(element);
+class BufferedAudio extends EventTarget{
+constructor(){super();this.ctx=null;this.gain=null;this.node=null;this.buffer=null;this.src='';this.pending=null;this.position=0;this.started=0;this.paused=true;this.ended=false;this.level=.8;this.serial=0;this.abort=null;this.timer=null;this.error=null}
+emit(name){this.dispatchEvent(new Event(name))}
+get duration(){return this.buffer?this.buffer.duration:NaN}
+get currentTime(){return this.paused?this.position:Math.min(this.duration,this.position+this.ctx.currentTime-this.started)}
+set currentTime(v){if(!this.buffer)return;const next=Math.max(0,Math.min(this.duration,Number(v)||0));const playing=!this.paused;this.stop();this.position=next;this.ended=false;if(playing){if(next>=this.duration){this.finish();return}this.start()}this.emit('seeked');this.emit('timeupdate')}
+setVolume(v){this.level=v;if(this.gain){const t=this.ctx.currentTime;this.gain.gain.cancelScheduledValues(t);this.gain.gain.setTargetAtTime(v,t,.012)}}
+stop(){if(this.node){const n=this.node;this.node=null;n.onended=null;try{n.stop()}catch(e){}n.disconnect()}clearInterval(this.timer);this.timer=null}
+load(){this.pause();if(this.abort)this.abort.abort();this.abort=null;this.buffer=null;this.pending=null;this.position=0;this.ended=false;this.error=null;this.emit('durationchange')}
+async decode(){if(this.buffer)return this.buffer;if(this.pending)return this.pending;const url=this.src,ctrl=new AbortController();this.abort=ctrl;const task=(async()=>{const r=await fetch(url,{signal:ctrl.signal});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.arrayBuffer();const buf=await new Promise((resolve,reject)=>this.ctx.decodeAudioData(data,resolve,reject));if(this.src!==url||ctrl.signal.aborted)throw new DOMException('Cancelado','AbortError');this.buffer=buf;this.emit('loadedmetadata');this.emit('durationchange');return buf})();this.pending=task;try{return await task}finally{if(this.pending===task)this.pending=null}}
+finish(){this.stop();this.position=this.duration;this.paused=true;this.ended=true;this.emit('timeupdate');this.emit('ended')}
+start(){this.stop();const n=this.ctx.createBufferSource();n.buffer=this.buffer;n.connect(this.gain);this.node=n;this.started=this.ctx.currentTime;n.onended=()=>{if(this.node===n)this.finish()};n.start(0,this.position);this.timer=setInterval(()=>this.emit('timeupdate'),200)}
+async play(){const token=++this.serial;if(!this.ctx){this.ctx=new AudioCtx();this.gain=this.ctx.createGain();this.gain.gain.value=this.level;this.gain.connect(this.ctx.destination)}const resume=this.ctx.resume();await Promise.all([resume,this.decode()]);if(token!==this.serial)throw new DOMException('Cancelado','AbortError');if(!this.paused)return;if(this.position>=this.duration)this.position=0;this.paused=false;this.ended=false;this.start();this.emit('play')}
+pause(){++this.serial;if(!this.paused){this.position=this.currentTime;this.stop();this.paused=true;this.emit('pause')}}
+}
+let a=(AudioCtx&&typeof fetch==='function'&&typeof AbortController==='function'&&(mobile||!nativeSupported))?new BufferedAudio():element;
+let idx=0,level=.8,lastVolume=.8,request=0,loading=false;
+function buffered(){return a instanceof BufferedAudio}
+const svg=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+const icons={play:svg('<path d="M8 5.5 19 12 8 18.5Z" fill="currentColor"/>'),pause:svg('<path d="M8 5v14m8-14v14" stroke-width="3.5"/>'),prev:svg('<path d="M18 5 7 12l11 7z" fill="currentColor"/><path d="M5 5v14"/>'),next:svg('<path d="m6 5 11 7-11 7z" fill="currentColor"/><path d="M19 5v14"/>'),volume:svg('<path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>'),mute:svg('<path d="M3 9h4l5-4v14l-5-4H3zM16 9l5 6m0-6-5 6"/>')};
+function time(n){n=Math.floor(Number.isFinite(n)&&n>=0?n:0);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')}
+function button(id,icon,label){$(id).innerHTML=icons[icon];$(id).setAttribute('aria-label',label);$(id).title=label}
+function refresh(){const playing=loading||(!a.paused&&!a.ended);button('play',playing?'pause':'play',playing?'Pausar':'Reproducir');document.querySelectorAll('.track').forEach((el,i)=>{const current=i===idx;el.setAttribute('aria-current',String(current));el.setAttribute('aria-label',(current&&playing?'Pausar ':'Reproducir ')+tracks[i].title);el.querySelector('.track-icon').innerHTML=icons[current&&playing?'pause':'play']})}
+function progress(){const d=Number.isFinite(a.duration)&&a.duration>0?a.duration:tracks[idx].duration;const v=Math.min(d,a.currentTime||0);$('seek').max=d;$('seek').value=v;$('elapsed').textContent=time(v);$('duration').textContent=time(d);$('seek').setAttribute('aria-valuetext',time(v)+' de '+time(d))}
+function renderVolume(){const pct=Math.round(level*100);$('volume').value=pct;$('volumeValue').textContent=pct+'%';$('volume').setAttribute('aria-valuetext',pct+' %');button('mute',pct?'volume':'mute',pct?'Silenciar':'Activar sonido')}
+function applyVolume(){if(buffered())a.setVolume(level);else{try{if(nativeSupported)a.volume=level;a.muted=level===0}catch(e){}}renderVolume()}
+function setVolume(value){level=Math.max(0,Math.min(1,value));if(level>0)lastVolume=level;applyVolume();if(!buffered()&&!nativeSupported)$('status').textContent='Ajusta el volumen con los botones del dispositivo.'}
+async function play(){const token=++request;loading=true;$('status').textContent=buffered()&&!a.buffer?'Cargando audio…':'';refresh();try{await a.play();if(token===request)$('status').textContent=!buffered()&&!nativeSupported?'Ajusta el volumen con los botones del dispositivo.':''}catch(e){if(token===request&&e.name!=='AbortError'){if(buffered()){a.pause();a.load();a=element;bindAudio(a);a.src=tracks[idx].src;a.load();applyVolume();$('status').textContent='Modo compatible. Pulsa reproducir de nuevo; si el volumen no cambia, usa los botones del dispositivo.'}else $('status').textContent='No se pudo reproducir el audio. Vuelve a pulsar reproducir.'}}finally{if(token===request){loading=false;refresh()}}}
+function pause(){++request;loading=false;a.pause();$('status').textContent='';refresh()}
+function toggle(){if(loading){pause();return}if(a.paused||a.ended){if(a.ended)a.currentTime=0;play()}else pause()}
+function load(i,start=false){++request;loading=false;a.pause();idx=i;a.src=tracks[i].src;a.load();$('title').textContent=tracks[i].title;$('status').textContent='';progress();refresh();if(start)play()}
+function step(dir){const playing=loading||(!a.paused&&!a.ended);load((idx+dir+tracks.length)%tracks.length,playing)}
+$('tracks').innerHTML=tracks.map((t,i)=>'<li><button type="button" class="track" data-index="'+i+'"><span class="track-icon" style="flex:none" aria-hidden="true">'+icons.play+'</span><span style="flex:1">'+t.title+'</span><span class="length">'+time(t.duration)+'</span></button></li>').join('');
+$('tracks').addEventListener('click',e=>{const b=e.target.closest('button[data-index]');if(!b)return;const i=Number(b.dataset.index);if(i===idx)toggle();else load(i,true)});
+button('prev','prev','Anterior');button('next','next','Siguiente');$('play').onclick=toggle;$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('seek').addEventListener('input',()=>{if(Number.isFinite(a.duration))a.currentTime=Number($('seek').value);progress()});
+const volumeInput=()=>setVolume(Number($('volume').value)/100);$('volume').addEventListener('input',volumeInput);$('volume').addEventListener('change',volumeInput);$('mute').onclick=()=>setVolume(level>0?0:lastVolume||.8);
+function bindAudio(target){for(const event of ['timeupdate','durationchange','loadedmetadata','seeked'])target.addEventListener(event,()=>{if(a===target)progress()});for(const event of ['play','pause'])target.addEventListener(event,()=>{if(a===target)refresh()});target.addEventListener('ended',()=>{if(a!==target)return;if(idx<tracks.length-1)load(idx+1,true);else refresh()});target.addEventListener('error',()=>{if(a===target&&a.error)$('status').textContent='No se pudo abrir la canción.';refresh()})}
+bindAudio(a);applyVolume();load(0);
+</script>
+</body></html>
