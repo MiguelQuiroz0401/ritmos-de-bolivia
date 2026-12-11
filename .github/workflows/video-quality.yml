@@ -26,15 +26,16 @@ jobs:
         run: |
           cd audiocuento
           python3 - <<'PY'
-          import json, pathlib, subprocess
+          import json, pathlib, subprocess, hashlib
           source = pathlib.Path('videocuento.mp4')
+          version = hashlib.sha256(source.read_bytes()).hexdigest()[:16]
           info = json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-show_format','-of','json',str(source)]))
           video = next(s for s in info['streams'] if s['codec_type']=='video')
           width, height = video['width'], video['height']
           rotation = next((int(s.get('rotation',0)) for s in video.get('side_data_list',[]) if 'rotation' in s),0)
           if rotation % 180: width,height=height,width
           print(f'Original: {width}x{height}', flush=True)
-          manifest = [{'src':source.name,'height':height,'label':f'{height}p (original)','original':True}]
+          manifest = [{'src':source.name+'?v='+version,'height':height,'label':f'{height}p (original)','original':True}]
           targets = [n for n in (1080,720,480,360,240,144) if n < height][:3]
           for p in pathlib.Path('.').glob('videocuento-calidad-*.mp4'):
               p.unlink()
@@ -45,7 +46,7 @@ jobs:
               subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(source),'-map','0:v:0','-map','0:a:0?','-map_metadata','-1','-vf',f'scale=-2:{h}:flags=lanczos','-c:v','libx264','-preset','fast','-crf','24','-maxrate',str(cap),'-bufsize',str(cap*2),'-pix_fmt','yuv420p','-c:a','aac','-b:a','96k','-movflags','+faststart',dest],check=True)
               check=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','json',dest]))['streams'][0]
               assert check['height']==h and pathlib.Path(dest).stat().st_size>0
-              manifest.append({'src':dest,'height':h,'label':f'{h}p'})
+              manifest.append({'src':dest+'?v='+version,'height':h,'label':f'{h}p'})
               print(f'{dest}: {check}',flush=True)
           pathlib.Path('sources.json').write_text(json.dumps({'test':False,'sources':manifest},ensure_ascii=False,indent=2)+'\n')
           PY
