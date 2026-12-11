@@ -56,7 +56,6 @@ video[hidden]{display:none}
 <section class="player" aria-label="Reproductor de vídeo">
 <div class="screen" id="screen">
 <video id="video" controls playsinline preload="metadata" hidden aria-label="Audiocuento de Ritmos de Bolivia"></video>
-<div class="empty" id="empty"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M19 14l16 10-16 10z" fill="currentColor" stroke="none"/></svg><strong>Próximamente</strong><span>El audiocuento estará disponible aquí.</span></div>
 </div>
 <div class="settings">
 <div class="volume"><button type="button" id="mute" aria-label="Silenciar" disabled>🔊</button><label for="volume">Volumen</label><input id="volume" type="range" min="0" max="100" step="1" value="100" disabled><output id="volValue" for="volume">100%</output></div>
@@ -92,11 +91,11 @@ v.onloadedmetadata=()=>{if(token!==revision)return;fitVideo();try{v.currentTime=
 $('quality').addEventListener('change',()=>switchQuality(Number($('quality').value)));
 v.addEventListener('error',()=>{$('status').textContent='No se pudo cargar el vídeo. Prueba otra calidad o vuelve a cargar la página.'});
 async function init(){try{const configUrl=new URL('audiocuento/sources.json',location.href);const r=await fetch(configUrl,{cache:'no-cache'});if(!r.ok)throw Error('config');const c=await r.json();sources=(Array.isArray(c.sources)?c.sources:[]).filter(s=>s&&typeof s.src==='string'&&s.src&&(s.height==null||(Number.isFinite(s.height)&&s.height>0))).map(s=>({...s,src:new URL(s.src,configUrl).href})).sort((a,b)=>Number(!!b.original)-Number(!!a.original)||(b.height||0)-(a.height||0));
-// Keep the placeholder visible until a configured local video has actually been uploaded.
+// Check the configured video files before enabling playback.
 sources=(await Promise.all(sources.map(async s=>{try{const u=new URL(s.src,location.href);if(u.origin!==location.origin)return s;const check=await fetch(u,{method:'HEAD',cache:'no-cache'});return check.ok?s:null}catch(e){return null}}))).filter(Boolean);
-if(!sources.length)return;
+if(!sources.length){$('status').textContent='No se pudo cargar el vídeo. Vuelve a cargar la página.';return;}
 $('testNotice').hidden=!c.test;
-$('quality').replaceChildren(...sources.map((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=s.label||(s.height?s.height+'p':'Original');return o}));$('quality').disabled=sources.length<2;$('volume').disabled=false;$('mute').disabled=false;$('empty').hidden=true;v.hidden=false;switchQuality(0);renderVolume()
-}catch(e){$('status').textContent='El audiocuento todavía no está disponible.'}}
+$('quality').replaceChildren(...sources.map((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=s.label||(s.height?s.height+'p':'Original');return o}));$('quality').disabled=sources.length<2;$('volume').disabled=false;$('mute').disabled=false;v.hidden=false;switchQuality(0);renderVolume()
+}catch(e){$('status').textContent='No se pudo cargar el vídeo. Vuelve a cargar la página.'}}
 init();
 </script></body></html>
